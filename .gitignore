@@ -1,0 +1,8 @@
+node_modules/
+src/.umi/
+src/.umi-production/
+dist/
+.DS_Store
+Thumbs.db
+.env
+*.log

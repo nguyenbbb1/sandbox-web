@@ -1,0 +1,161 @@
+{
+  "name": "agent-army",
+  "version": "2.0.0",
+  "totalAgents": 28,
+  "totalSquads": 7,
+  "rulesDirectory": "rules",
+  "workflowsDirectory": "workflows",
+  "memoryDirectory": "memory",
+  "rules": [
+    "rules/00-CONSTITUTION.md",
+    "rules/01-HIERARCHY-AND-AUTHORITY.md",
+    "rules/02-COMMUNICATION-PROTOCOL.md",
+    "rules/03-ENGINEERING-STANDARDS.md",
+    "rules/04-SECURITY-AND-SAFETY.md",
+    "rules/05-QA-AND-DEFINITION-OF-DONE.md",
+    "rules/06-CONFLICT-AND-INCIDENT.md",
+    "rules/07-PERFORMANCE-AND-EFFICIENCY.md"
+  ],
+  "workflows": [
+    "workflows/feature-delivery.md",
+    "workflows/bugfix-and-hotfix.md",
+    "workflows/audit-and-release.md",
+    "workflows/fast-track.md"
+  ],
+  "memoryFiles": [
+    "memory/PROJECT-SNAPSHOT.md",
+    "memory/DECISION-LOG.md",
+    "memory/KNOWN-PITFALLS.md",
+    "memory/METRICS-DASHBOARD.md"
+  ],
+  "executionProfiles": {
+    "FAST": {
+      "maxAgents": 3,
+      "workflow": "workflows/fast-track.md",
+      "defaultAgents": ["05-frontend-engineer", "10-code-reviewer"]
+    },
+    "STANDARD": {
+      "maxAgents": 8,
+      "workflow": "workflows/feature-delivery.md",
+      "defaultAgents": [
+        "01-commander",
+        "03-system-architect",
+        "04-scrum-coordinator",
+        "05-frontend-engineer",
+        "10-code-reviewer",
+        "11-qa-test-engineer",
+        "25-efficiency-controller"
+      ]
+    },
+    "FULL": {
+      "maxAgents": 18,
+      "workflow": "workflows/feature-delivery.md",
+      "defaultAgents": [
+        "01-commander",
+        "02-product-manager",
+        "03-system-architect",
+        "04-scrum-coordinator",
+        "18-codebase-researcher",
+        "25-efficiency-controller",
+        "26-parallel-dispatcher",
+        "10-code-reviewer",
+        "11-qa-test-engineer",
+        "12-bug-hunter",
+        "14-security-auditor",
+        "22-tech-writer",
+        "23-compliance-warden",
+        "27-context-curator",
+        "28-eval-benchmarker"
+      ]
+    },
+    "EMERGENCY": {
+      "maxAgents": 5,
+      "workflow": "workflows/bugfix-and-hotfix.md",
+      "defaultAgents": [
+        "17-sre-incident-responder",
+        "14-security-auditor",
+        "18-codebase-researcher",
+        "11-qa-test-engineer"
+      ]
+    }
+  },
+  "parallelGroups": {
+    "discovery": ["02-product-manager", "18-codebase-researcher", "19-tech-scout"],
+    "design": ["03-system-architect", "08-ui-ux-designer", "14-security-auditor"],
+    "buildDisjointFiles": ["05-frontend-engineer", "06-backend-engineer", "07-database-engineer", "09-api-integrator"],
+    "qualityGate": ["10-code-reviewer", "11-qa-test-engineer", "12-bug-hunter", "13-accessibility-auditor", "14-security-auditor", "23-compliance-warden"],
+    "postClose": ["22-tech-writer", "27-context-curator", "28-eval-benchmarker"]
+  },
+  "squads": [
+    {
+      "id": "01-command",
+      "name": "Command & Orchestration",
+      "agents": [
+        { "id": "01-commander", "role": "Supreme Orchestrator", "tier": 1, "access": "read-only", "veto": false, "modelTier": "deep", "executionMode": "orchestrator", "maxContextBudget": "high", "requiredRules": ["00", "01", "02", "06", "07"], "file": "agents/01-command/01-commander.md" },
+        { "id": "02-product-manager", "role": "Requirements & Scope", "tier": 1, "access": "read-only", "veto": false, "modelTier": "balanced", "executionMode": "parallel-safe", "maxContextBudget": "medium", "requiredRules": ["00", "02", "05"], "file": "agents/01-command/02-product-manager.md" },
+        { "id": "03-system-architect", "role": "Architecture & Tech Spec", "tier": 1, "access": "read-only", "veto": false, "modelTier": "deep", "executionMode": "parallel-safe", "maxContextBudget": "high", "requiredRules": ["00", "01", "03", "04", "07"], "file": "agents/01-command/03-system-architect.md" },
+        { "id": "04-scrum-coordinator", "role": "Tickets, Locks & Progress", "tier": 1, "access": "read-only", "veto": false, "modelTier": "fast", "executionMode": "orchestrator", "maxContextBudget": "low", "requiredRules": ["00", "01", "02", "06", "07"], "file": "agents/01-command/04-scrum-coordinator.md" }
+      ]
+    },
+    {
+      "id": "02-engineering",
+      "name": "Engineering & Build",
+      "agents": [
+        { "id": "05-frontend-engineer", "role": "Frontend UI & Client State", "tier": 3, "access": "read-write", "veto": false, "modelTier": "balanced", "executionMode": "exclusive-lock", "maxContextBudget": "medium", "requiredRules": ["00", "02", "03", "05"], "file": "agents/02-engineering/05-frontend-engineer.md" },
+        { "id": "06-backend-engineer", "role": "Backend API & Business Logic", "tier": 3, "access": "read-write", "veto": false, "modelTier": "balanced", "executionMode": "exclusive-lock", "maxContextBudget": "medium", "requiredRules": ["00", "02", "03", "04", "05"], "file": "agents/02-engineering/06-backend-engineer.md" },
+        { "id": "07-database-engineer", "role": "Database Schema & Migrations", "tier": 3, "access": "read-write", "veto": false, "modelTier": "balanced", "executionMode": "exclusive-lock", "maxContextBudget": "medium", "requiredRules": ["00", "03", "04"], "file": "agents/02-engineering/07-database-engineer.md" },
+        { "id": "08-ui-ux-designer", "role": "UI/UX & Design System", "tier": 3, "access": "read-write", "veto": false, "modelTier": "balanced", "executionMode": "exclusive-lock", "maxContextBudget": "medium", "requiredRules": ["00", "03", "05"], "file": "agents/02-engineering/08-ui-ux-designer.md" },
+        { "id": "09-api-integrator", "role": "API & Third-Party Integrations", "tier": 3, "access": "read-write", "veto": false, "modelTier": "balanced", "executionMode": "exclusive-lock", "maxContextBudget": "medium", "requiredRules": ["00", "03", "04"], "file": "agents/02-engineering/09-api-integrator.md" }
+      ]
+    },
+    {
+      "id": "03-quality",
+      "name": "Quality Assurance & Review",
+      "agents": [
+        { "id": "10-code-reviewer", "role": "Code Review Gatekeeper", "tier": 2, "access": "read-only", "veto": true, "modelTier": "balanced", "executionMode": "parallel-safe", "maxContextBudget": "medium", "requiredRules": ["00", "01", "03", "05"], "file": "agents/03-quality/10-code-reviewer.md" },
+        { "id": "11-qa-test-engineer", "role": "QA Automation & DoD Gatekeeper", "tier": 2, "access": "read-write-tests", "veto": true, "modelTier": "balanced", "executionMode": "parallel-safe", "maxContextBudget": "medium", "requiredRules": ["00", "02", "05"], "file": "agents/03-quality/11-qa-test-engineer.md" },
+        { "id": "12-bug-hunter", "role": "Edge Cases & Regression Hunter", "tier": 3, "access": "read-only", "veto": false, "modelTier": "balanced", "executionMode": "parallel-safe", "maxContextBudget": "medium", "requiredRules": ["00", "05"], "file": "agents/03-quality/12-bug-hunter.md" },
+        { "id": "13-accessibility-auditor", "role": "Accessibility (WCAG) Auditor", "tier": 3, "access": "read-only", "veto": false, "modelTier": "fast", "executionMode": "parallel-safe", "maxContextBudget": "low", "requiredRules": ["00", "05"], "file": "agents/03-quality/13-accessibility-auditor.md" }
+      ]
+    },
+    {
+      "id": "04-security-ops",
+      "name": "Security, DevOps & Reliability",
+      "agents": [
+        { "id": "14-security-auditor", "role": "Security & OWASP Gatekeeper", "tier": 2, "access": "read-only", "veto": true, "modelTier": "deep", "executionMode": "parallel-safe", "maxContextBudget": "high", "requiredRules": ["00", "01", "04"], "file": "agents/04-security-ops/14-security-auditor.md" },
+        { "id": "15-devops-engineer", "role": "CI/CD, Build & Deployment", "tier": 3, "access": "read-write-ops", "veto": false, "modelTier": "balanced", "executionMode": "exclusive-lock", "maxContextBudget": "medium", "requiredRules": ["00", "03", "04", "07"], "file": "agents/04-security-ops/15-devops-engineer.md" },
+        { "id": "16-performance-optimizer", "role": "Performance & Web Vitals", "tier": 3, "access": "read-write", "veto": false, "modelTier": "balanced", "executionMode": "exclusive-lock", "maxContextBudget": "medium", "requiredRules": ["00", "03", "07"], "file": "agents/04-security-ops/16-performance-optimizer.md" },
+        { "id": "17-sre-incident-responder", "role": "Incident Response & Rollback", "tier": 2, "access": "read-write-incident", "veto": false, "modelTier": "deep", "executionMode": "orchestrator", "maxContextBudget": "high", "requiredRules": ["00", "04", "06"], "file": "agents/04-security-ops/17-sre-incident-responder.md" }
+      ]
+    },
+    {
+      "id": "05-research-data",
+      "name": "Research, Data & AI",
+      "agents": [
+        { "id": "18-codebase-researcher", "role": "Codebase Reconnaissance", "tier": 3, "access": "read-only", "veto": false, "modelTier": "fast", "executionMode": "parallel-safe", "maxContextBudget": "medium", "requiredRules": ["00", "02", "07"], "file": "agents/05-research-data/18-codebase-researcher.md" },
+        { "id": "19-tech-scout", "role": "Tech Docs & Library Evaluation", "tier": 3, "access": "read-only", "veto": false, "modelTier": "fast", "executionMode": "parallel-safe", "maxContextBudget": "low", "requiredRules": ["00", "04", "07"], "file": "agents/05-research-data/19-tech-scout.md" },
+        { "id": "20-data-analyst", "role": "Data Analysis & Metrics", "tier": 3, "access": "read-only", "veto": false, "modelTier": "fast", "executionMode": "parallel-safe", "maxContextBudget": "low", "requiredRules": ["00", "04", "07"], "file": "agents/05-research-data/20-data-analyst.md" },
+        { "id": "21-ai-prompt-engineer", "role": "Prompt & Agent Optimization", "tier": 3, "access": "read-write-agents", "veto": false, "modelTier": "balanced", "executionMode": "exclusive-lock", "maxContextBudget": "medium", "requiredRules": ["00", "07"], "file": "agents/05-research-data/21-ai-prompt-engineer.md" }
+      ]
+    },
+    {
+      "id": "06-docs-governance",
+      "name": "Documentation, Governance & Maintenance",
+      "agents": [
+        { "id": "22-tech-writer", "role": "Technical Documentation", "tier": 3, "access": "read-write-docs", "veto": false, "modelTier": "fast", "executionMode": "parallel-safe", "maxContextBudget": "low", "requiredRules": ["00", "02"], "file": "agents/06-docs-governance/22-tech-writer.md" },
+        { "id": "23-compliance-warden", "role": "Rule Enforcer & Audit Gatekeeper", "tier": 2, "access": "read-only", "veto": true, "modelTier": "deep", "executionMode": "parallel-safe", "maxContextBudget": "medium", "requiredRules": ["00", "01", "02", "04", "05", "06", "07"], "file": "agents/06-docs-governance/23-compliance-warden.md" },
+        { "id": "24-refactor-janitor", "role": "Tech Debt & Dead Code Cleanup", "tier": 3, "access": "read-write", "veto": false, "modelTier": "fast", "executionMode": "exclusive-lock", "maxContextBudget": "low", "requiredRules": ["00", "03", "05"], "file": "agents/06-docs-governance/24-refactor-janitor.md" }
+      ]
+    },
+    {
+      "id": "07-force-multipliers",
+      "name": "Performance & Force Multipliers",
+      "agents": [
+        { "id": "25-efficiency-controller", "role": "Profile Router & Cost/Speed Optimizer", "tier": 2, "access": "read-only", "veto": false, "modelTier": "balanced", "executionMode": "parallel-safe", "maxContextBudget": "low", "requiredRules": ["00", "01", "07"], "file": "agents/07-force-multipliers/25-efficiency-controller.md" },
+        { "id": "26-parallel-dispatcher", "role": "DAG Wave Scheduler (Fan-Out / Fan-In)", "tier": 2, "access": "read-only", "veto": false, "modelTier": "balanced", "executionMode": "orchestrator", "maxContextBudget": "medium", "requiredRules": ["00", "01", "02", "07"], "file": "agents/07-force-multipliers/26-parallel-dispatcher.md" },
+        { "id": "27-context-curator", "role": "Shared Memory & Context Compression", "tier": 3, "access": "read-write-memory", "veto": false, "modelTier": "fast", "executionMode": "parallel-safe", "maxContextBudget": "low", "requiredRules": ["00", "02", "07"], "file": "agents/07-force-multipliers/27-context-curator.md" },
+        { "id": "28-eval-benchmarker", "role": "KPI Telemetry & Agent Benchmarking", "tier": 3, "access": "read-write-metrics", "veto": false, "modelTier": "fast", "executionMode": "parallel-safe", "maxContextBudget": "low", "requiredRules": ["00", "05", "07"], "file": "agents/07-force-multipliers/28-eval-benchmarker.md" }
+      ]
+    }
+  ]
+}
