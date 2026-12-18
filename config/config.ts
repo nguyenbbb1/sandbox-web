@@ -2,7 +2,12 @@ import { defineConfig } from 'umi';
 import defaultSettings from './defaultSettings';
 import routes from './routes';
 
+const isGhPages = process.env.DEPLOY_TARGET === 'gh-pages';
+
 export default defineConfig({
+  base: isGhPages ? '/sandbox-web/' : '/',
+  publicPath: isGhPages ? '/sandbox-web/' : '/',
+  history: isGhPages ? { type: 'hash' } : { type: 'browser' },
   hash: true,
   antd: {},
   dva: {

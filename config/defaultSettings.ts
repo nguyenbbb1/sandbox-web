@@ -15,7 +15,7 @@ const Settings: LayoutSettings & {
   colorWeak: false,
   title: 'WEB SANDBOX',
   pwa: false,
-  logo: '/favicon.svg',
+  logo: './favicon.svg',
   iconfontUrl: '',
   headerTheme: 'light',
   headerHeight: 60,
